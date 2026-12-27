@@ -1,0 +1,73 @@
+name: 'JAVA1KIND REALITYSHIFT'
+description: 'Run the bundled, deterministic Reality Gap demonstration and publish its JSON evidence.'
+author: 'Devin Benard Royal'
+branding:
+  icon: 'check-circle'
+  color: 'purple'
+inputs:
+  mode:
+    description: 'Supported mode: demo'
+    required: false
+    default: 'demo'
+  config-path:
+    description: 'Not supported in this release; must be empty'
+    required: false
+  scenario-path:
+    description: 'Not supported in this release; must be empty'
+    required: false
+  report-format:
+    description: 'Supported report format: json'
+    required: false
+    default: 'json'
+  fail-on-violation:
+    description: 'Fail the job when a bundled demo assertion mismatches'
+    required: false
+    default: 'false'
+  max-execution-seconds:
+    description: 'Maximum time budget; accepted range 1-60'
+    required: false
+    default: '15'
+  execution-policy:
+    description: 'Only bundled-demo is supported'
+    required: false
+    default: 'bundled-demo'
+  export-artifacts:
+    description: 'Upload the generated JSON report as a workflow artifact'
+    required: false
+    default: 'true'
+outputs:
+  result-status:
+    description: 'completed or violations'
+  report-path:
+    description: 'Path to JSON report, if run completed'
+  evidence-path:
+    description: 'Same JSON evidence path, if run completed'
+  violations-count:
+    description: 'Number of mismatching scenarios'
+  scenarios-executed:
+    description: 'Number of scenarios executed'
+runs:
+  using: 'composite'
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - name: Validate action inputs and run bundled scenarios
+      shell: bash
+      env:
+        INPUT_MODE: ${{ inputs.mode }}
+        INPUT_REPORT_FORMAT: ${{ inputs.report-format }}
+        INPUT_FAIL_ON_VIOLATION: ${{ inputs.fail-on-violation }}
+        INPUT_MAX_SECONDS: ${{ inputs.max-execution-seconds }}
+        INPUT_POLICY: ${{ inputs.execution-policy }}
+        INPUT_CONFIG_PATH: ${{ inputs.config-path }}
+        INPUT_SCENARIO_PATH: ${{ inputs.scenario-path }}
+        INPUT_EXPORT_ARTIFACTS: ${{ inputs.export-artifacts }}
+      run: python3 "${{ github.action_path }}/scripts/action_runner.py"
+    - name: Upload REALITYSHIFT evidence
+      if: inputs.export-artifacts == 'true'
+      uses: actions/upload-artifact@v4
+      with:
+        name: realityshift-evidence
+        path: realityshift-report.json
+        if-no-files-found: error

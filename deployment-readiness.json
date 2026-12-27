@@ -1,0 +1,61 @@
+{
+  "schema": "realityshift.readiness/v1",
+  "version": "1.0.1",
+  "status": "LOCALLY_VALIDATED_WITH_LIMITATIONS",
+  "platform": {
+    "system": "Linux",
+    "architecture": "x86_64",
+    "python": "3.12.3"
+  },
+  "checks": {
+    "tests": "PASS (13 tests)",
+    "compile": "PASS",
+    "wheel_build": "PASS",
+    "wheel_install_clean_venv": "PASS",
+    "installed_cli": "PASS",
+    "sdist_build": "PASS",
+    "dashboard_http_free_port": "PASS",
+    "occupied_port_regression": "PASS",
+    "wheel_sha256": "e8d4dbd4390b808be3e8a2e5d5fcefcc4065874c2e45b7dd01a75e6715a1619a",
+    "sdist_sha256": "472e5611008ddfbc55ab7488b4799dee91d999e6811ee94104d68807e69416e8",
+    "meta_builder_validate_only": "PASS"
+  },
+  "platform_matrix": {
+    "current_environment": "TESTED",
+    "macOS Intel": "V1.0.0_REPORTED_BY_DEVIN_INSTALL_DOCTOR_SELF_TEST_DEMOS_PASS_SERVE_OCCUPIED_PORT_FAIL; V1.0.1_NOT_VERIFIED_ON_MACOS",
+    "macOS Apple Silicon": "NOT_TESTED",
+    "Linux ARM64": "NOT_TESTED_FOR_V1.0.1",
+    "Linux x86-64": "TESTED",
+    "Windows": "NOT_TESTED"
+  },
+  "hash_reconciliation": "v1.0.0 deployment-readiness.json recorded wheel_sha256 f267cbd46801fa552a5b3cd7aff8a3090e1573b87b5234435d017dcd14306156, which did not match the supplied v1.0.0 wheel 5c133b0af095718d7e7a5ccf853e22fb26d3cf0009e7721df80bf231c1a42c95. v1.0.1 hashes above are of the actual regenerated artifacts in dist/.",
+  "gates": {
+    "unit_tests": "PASS",
+    "static_compilation": "PASS",
+    "wheel_build": "PASS",
+    "wheel_clean_venv_install": "PASS",
+    "sdist_build": "PASS",
+    "installed_cli_smoke": "PASS",
+    "dashboard_http": "PASS",
+    "occupied_port_error": "PASS",
+    "GitHub_hosted_workflow": "NOT_TESTED",
+    "Marketplace_publication": "NOT_TESTED",
+    "cross_platform_matrix": "NOT_TESTED",
+    "independent_security_audit": "NOT_TESTED",
+    "untrusted_code_isolation": "UNSUPPORTED",
+    "executable_Git_revision_testing": "UNSUPPORTED"
+  },
+  "blocked_or_not_tested": [
+    "GitHub-hosted workflows and Marketplace publication",
+    "independent security audit",
+    "external target testing",
+    "untrusted-code isolation",
+    "executable Git revision comparison",
+    "macOS v1.0.1 verification",
+    "additional operating systems and architectures",
+    "Marketplace name availability"
+  ],
+  "preserved_modified_files": [],
+  "marketplace_published": false,
+  "security_certified": false
+}

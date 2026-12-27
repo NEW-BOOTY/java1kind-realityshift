@@ -1,0 +1,3 @@
+include README.md ARCHITECTURE.md LICENSE LICENSE-NOTICE.md
+recursive-include frontend *
+recursive-include examples *

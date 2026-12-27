@@ -1,0 +1,6 @@
+{
+  "schema": "realityshift.contract/v1",
+  "scenario": "empty-field",
+  "fixture": "defective",
+  "input": {"name": ""}
+}

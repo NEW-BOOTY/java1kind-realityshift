@@ -1,0 +1,24 @@
+{
+  "repository": "NEW-BOOTY/java1kind-realityshift",
+  "asset_id": "J1K-0078",
+  "canonical_name": "JAVA1KIND REALITYSHIFT",
+  "created_by": "Devin B. Royal",
+  "copyright": "Copyright \u00a9 2026 Devin B. Royal. All Rights Reserved.",
+  "visibility": "public",
+  "mapping_confidence": "archive",
+  "components": [
+    {
+      "source": "side-chats/d748e181-673b-48c7-8a17-011b91668104/shared/JAVA1KIND-REALITYSHIFT-v1.0.1.zip",
+      "destination": ".",
+      "files": 73
+    }
+  ],
+  "exclusions": [
+    "credentials and private keys",
+    "environment files except examples/templates",
+    "runtime state and databases",
+    "dependency directories",
+    "logs, backups, archives, and generated build caches",
+    "files over 50 MB"
+  ]
+}

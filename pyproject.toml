@@ -1,0 +1,20 @@
+[build-system]
+requires = []
+build-backend = "realityshift_build"
+backend-path = ["."]
+
+[project]
+name = "java1kind-realityshift"
+version = "1.0.1"
+description = "A local-first interactive laboratory for executable software contracts"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { file = "LICENSE-NOTICE.md" }
+authors = [{ name = "Devin Benard Royal" }]
+dependencies = []
+
+[project.scripts]
+realityshift = "realityshift.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
